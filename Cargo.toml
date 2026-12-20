@@ -1,0 +1,32 @@
+[package]
+name = "cryptedbox"
+version = "1.0.0"
+edition = "2021"
+authors = ["Mustafa Cem Demirkol"]
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/mcemdemirkol/cryptedbox"
+description = "Local-first encrypted file and photo vault in Rust (Argon2id, HKDF, 64 KiB STREAM ChaCha20-Poly1305, GF(2^8) Reed-Solomon, zeroize)"
+keywords = ["cryptography", "encryption", "vault", "reed-solomon", "argon2"]
+categories = ["cryptography", "gui"]
+
+[dependencies]
+argon2 = "0.5"
+chacha20poly1305 = "0.10"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+eframe = "0.31"
+hex = "0.4"
+hkdf = "0.12"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "webp", "tiff"] }
+open = "5"
+rand = "0.8"
+rfd = "0.15"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+zeroize = { version = "1.8", features = ["derive"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true

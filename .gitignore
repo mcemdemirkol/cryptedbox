@@ -1,0 +1,21 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+*.pdb
+
+# Personal vaults, keyfiles, and compiled binaries (never commit)
+vault/
+kasam/
+*.key
+*.kasa
+*.kasa-index
+*.blob
+*.thumb
+*.exe
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
